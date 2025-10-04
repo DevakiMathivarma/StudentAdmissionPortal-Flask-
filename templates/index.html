@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page">
+
+  <section class="hero">
+    <!-- LEFT: Copy / Highlights -->
+    <div class="card animate__animated animate__fadeInUp">
+      <div class="card-body-lg">
+        <h1 class="h1">
+          Apply for
+          <span style="background:linear-gradient(90deg,#7c5cff,#22d3ee);-webkit-background-clip:text;color:transparent;">
+            Admission
+          </span>
+        </h1>
+        <p class="lead">
+          A clean, fast application with email & SMS updates. Minimal fields, maximum clarity.
+        </p>
+
+        <div class="kudos">
+          <span>✨ Instant acknowledgement</span>
+          <span>·</span>
+          <span>🔐 Secure (SQLite)</span>
+          <span>·</span>
+          <span>📲 Email & SMS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="card animate__animated animate__fadeInRight">
+      <div class="card-body">
+        <form action="{{ url_for('apply') }}" method="post" class="form">
+
+          <div class="field">
+            <input class="input" name="name" placeholder=" " required />
+            <label class="label">Full Name</label>
+            <div class="help">As on official records</div>
+          </div>
+
+          <div class="field">
+            <input class="input" type="email" name="email" placeholder=" " required />
+            <label class="label">Email</label>
+            <div class="help">We’ll send acknowledgements here</div>
+          </div>
+
+          <div class="field">
+            <input class="input" name="phone" pattern="[+0-9 ]{7,20}" placeholder=" " required />
+            <label class="label">Phone</label>
+            <div class="help">Include country code if outside India</div>
+          </div>
+
+          <div class="field">
+            <!-- hidden empty option lets the label float properly -->
+            <select class="select" name="course" required>
+              <option value="" selected hidden></option>
+              <option>B.Sc Computer Science</option>
+              <option>B.Com</option>
+              <option>B.A English</option>
+              <option>MBA</option>
+              <option>MCA</option>
+            </select>
+            <label class="label">Course</label>
+            <div class="help">Select the program you’re applying for</div>
+          </div>
+
+          <div class="btn-row" style="margin-top:6px">
+            <button class="btn" type="submit">
+              <span>Submit Application</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href="/admin" class="btn-ghost" role="button">Admin Panel</a>
+          </div>
+
+          <div class="help" style="margin-top:4px">
+            By submitting, you agree to be contacted about your application.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

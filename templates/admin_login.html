@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex items-center justify-center">
+  <form action="{{ url_for('admin_login_post') }}" method="post" class="glass-card max-w-md w-full animate__animated animate__fadeInDown">
+    <h2 class="text-2xl font-bold">Admin Login</h2>
+    <p class="text-white/70 text-sm mt-1">Use the password from <code>.env</code> (ADMIN_PASSWORD).</p>
+    <div class="mt-4">
+      <label class="label">Password</label>
+      <input type="password" name="password" class="input" required />
+    </div>
+    <button class="btn-primary mt-4 w-full">Sign In</button>
+  </form>
+</div>
+{% endblock %}
